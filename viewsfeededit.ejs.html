@@ -1,0 +1,39 @@
+<%- include('../layout', { body: null }) %>
+
+<h2>Edit Post</h2>
+
+<form action="/feed/edit/<%= post._id %>?_method=PUT" method="POST">
+  <div>
+    <label>Name</label>
+    <input
+      type="text"
+      name="name"
+      value="<%= post.name %>"
+      maxlength="15"
+      required
+    >
+    <% if (errors && errors.name) { %>
+      <p style="color:red;"><%= errors.name.message %></p>
+    <% } %>
+  </div>
+
+  <div>
+    <label>Message</label>
+    <input
+      type="text"
+      name="message"
+      value="<%= post.message %>"
+      maxlength="40"
+      required
+    >
+    <% if (errors && errors.message) { %>
+      <p style="color:red;"><%= errors.message.message %></p>
+    <% } %>
+  </div>
+
+  <button type="submit">Save</button>
+</form>
+
+<p style="margin-top:20px;">
+  <a href="/feed/<%= post._id %>">Cancel</a>
+</p>

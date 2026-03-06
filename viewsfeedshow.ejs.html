@@ -1,0 +1,21 @@
+<%- include('../layout', { body: null }) %>
+
+<article>
+  <h2><%= post.name %></h2>
+  <p><%= post.message %></p>
+  <small>
+    <%= post.createdAt.toLocaleDateString('en-GB') %>
+  </small>
+</article>
+
+<form action="/feed/<%= post._id %>?_method=DELETE" method="POST" style="margin-top:10px;">
+  <button type="submit">Delete</button>
+</form>
+
+<a href="/feed/edit/<%= post._id %>">
+  <button type="button">Edit Post</button>
+</a>
+
+<p style="margin-top:20px;">
+  <a href="/feed">Back to Feed</a>
+</p>
